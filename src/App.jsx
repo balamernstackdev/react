@@ -179,6 +179,7 @@ export default function App() {
           <LessonView
             lesson={currentLesson}
             totalLessons={LESSONS.length}
+            completedLessons={completedLessons}
             isCompleted={completedLessons.includes(currentLesson.id)}
             onToggleComplete={handleToggleComplete}
             checkedItems={lessonChecklists[currentLesson.id] || []}

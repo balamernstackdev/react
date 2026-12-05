@@ -11,7 +11,8 @@ import {
   Eye,
   Info,
   Maximize2,
-  Minimize2
+  Minimize2,
+  Palette
 } from "lucide-react";
 
 const WEB_TABS = [
@@ -117,6 +118,19 @@ export default function CodePlayground({
   const [viewMode, setViewMode] = useState("split");
   const [isExpanded, setIsExpanded] = useState(false);
   const [previewHeight, setPreviewHeight] = useState(540);
+  const [pickedColor, setPickedColor] = useState("#4f46e5");
+
+  const handlePickColor = (newColor) => {
+    setPickedColor(newColor);
+    const currentCss = code.css || "";
+    if (/--primary:\s*#[0-9a-fA-F]{3,8}/.test(currentCss)) {
+      const updatedCss = currentCss.replace(
+        /--primary:\s*#[0-9a-fA-F]{3,8}/,
+        `--primary: ${newColor}`
+      );
+      onChangeCode("css", updatedCss);
+    }
+  };
 
   const iframeRef = useRef(null);
   const preRef = useRef(null);
@@ -272,6 +286,22 @@ export default function CodePlayground({
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
+          {/* Live Theme Color Picker */}
+          <label
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            title="Pick a primary color to update styles.css in real time"
+          >
+            <Palette size={13} className="text-indigo-600 dark:text-indigo-400" />
+            <input
+              type="color"
+              value={pickedColor}
+              onChange={(e) => handlePickColor(e.target.value)}
+              aria-label="Pick primary theme color"
+              className="h-4 w-5 cursor-pointer rounded border-0 bg-transparent p-0"
+            />
+            <span className="hidden font-mono text-[11px] sm:inline">{pickedColor}</span>
+          </label>
+
           <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 dark:border-slate-700 dark:bg-slate-900">
             <button
               type="button"
