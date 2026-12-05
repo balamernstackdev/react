@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "title": "Semantic HTML5 Foundations",
+    "category": "HTML/CSS",
+    "level": "Beginner",
+    "duration": "2h 15m",
+    "students": 1240,
+    "description": "Structure accessible pages with header, nav, main, article, and footer."
+  },
+  {
+    "id": 2,
+    "title": "Modern CSS Grid & Flexbox",
+    "category": "Layout",
+    "level": "Beginner",
+    "duration": "3h 10m",
+    "students": 980,
+    "description": "Build fluid multi-column layouts that adapt smoothly to any screen."
+  },
+  {
+    "id": 3,
+    "title": "Responsive Design & Media Queries",
+    "category": "Layout",
+    "level": "Intermediate",
+    "duration": "2h 45m",
+    "students": 865,
+    "description": "Master breakpoints, clamp() typography, and mobile-first styling."
+  },
+  {
+    "id": 4,
+    "title": "JavaScript DOM & Template Rendering",
+    "category": "JavaScript",
+    "level": "Beginner",
+    "duration": "3h 30m",
+    "students": 1510,
+    "description": "Turn structured JSON arrays into dynamic, reusable UI components."
+  },
+  {
+    "id": 5,
+    "title": "Interactive Filtering & State",
+    "category": "JavaScript",
+    "level": "Intermediate",
+    "duration": "2h 50m",
+    "students": 740,
+    "description": "Add real-time search, category pills, and live enrollment counters."
+  },
+  {
+    "id": 6,
+    "title": "Web Accessibility & Focus States",
+    "category": "HTML/CSS",
+    "level": "Intermediate",
+    "duration": "1h 55m",
+    "students": 610,
+    "description": "Ensure keyboard navigation, contrast ratios, and screen-reader clarity."
+  }
+]
